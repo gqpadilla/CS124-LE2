@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CMSC 124 LE2 reviewer</title>
+<meta name="claude:search" content="A multiple-choice exam reviewer for CMSC 124 Lecture Exam 2 with 120 questions: 85 from the classmates' programming language report quiz and 35 from the Evaluating Programming Languages lecture. Choices reshuffle each time, a progress bar tracks correct and wrong answers, and a missed question reveals the lecture slide or the report's answer key. Like a flashcard quiz or practice test.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--hi:#ffd84a;--hiInk:#101418;
+ --bg:#ffffff;--ink:#101418;--mute:#5b6672;--line:#e3e7eb;--card:#f5f7f9;--ok:#18794e;--okBg:#e6f6ee;--bad:#c4261d;--badBg:#fdecea}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101418;--ink:#eef1f4;--mute:#9aa6b2;--line:#26303a;--card:#171e25;--ok:#4cc38a;--okBg:#12301f;--bad:#ff6b61;--badBg:#3a1714}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#101418;--ink:#eef1f4;--mute:#9aa6b2;--line:#26303a;--card:#171e25;--ok:#4cc38a;--okBg:#12301f;--bad:#ff6b61;--badBg:#3a1714}
+:root[data-theme=light]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+pre{overflow-x:auto}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.wrap{max-width:860px;margin:0 auto;padding:0 18px}
+.top{display:flex;align-items:center;gap:14px;padding:12px 0 8px;flex-wrap:wrap}
+.top h1{font-size:17px;margin:0;font-weight:800;flex:1}
+.stat{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.stat b{color:var(--ink)}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;display:flex;margin-bottom:12px}
+.bar i{display:block;height:100%;transition:width .3s}
+.bar .g{background:var(--ok)}.bar .r{background:var(--bad)}
+main{padding:22px 0 60px}
+.hide{display:none!important}
+/* start */
+.hero{background:var(--hi);color:var(--hiInk);border-radius:18px;padding:30px 26px}
+.hero h2{font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 10px;font-weight:800}
+.hero p{margin:0;max-width:60ch}
+.split{display:grid;grid-template-columns:minmax(0,85fr) minmax(0,35fr);gap:6px;margin:22px 0 8px}
+.split div{background:var(--hiInk);color:#fff;border-radius:10px;padding:12px 14px}
+.split b{display:block;font-size:30px;line-height:1.1}
+.split span{font-size:13px;opacity:.85}
+.opts{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:22px 0}
+.opts label{font-weight:600}
+select{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+.btn{min-height:46px;padding:10px 22px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);font-weight:700;font-size:16px}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.langs{display:flex;flex-wrap:wrap;gap:6px;margin-top:20px}
+.langs span{font-size:13px;padding:4px 10px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+/* quiz */
+.tag{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:600;color:var(--mute);margin-bottom:10px}
+.tag em{font-style:normal;background:var(--hi);color:var(--hiInk);padding:2px 9px;border-radius:6px}
+.qn{font-size:clamp(21px,3.4vw,27px);line-height:1.25;font-weight:700;margin:0 0 16px}
+pre.code{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.5;margin:0 0 16px}
+.ch{display:grid;gap:10px}
+.ch button{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:54px;padding:13px 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-size:16.5px;line-height:1.4}
+.ch button:hover:not(:disabled){border-color:var(--ink)}
+.ch button kbd{flex:none;width:26px;height:26px;border-radius:7px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font:600 13px Manrope,sans-serif}
+.ch button:disabled{cursor:default}
+.ch .ok{border-color:var(--ok);background:var(--okBg)}
+.ch .bad{border-color:var(--bad);background:var(--badBg)}
+.ch .dim{opacity:.55}
+.fb{margin-top:18px;border-radius:14px;padding:16px 18px;border:2px solid}
+.fb.ok{border-color:var(--ok);background:var(--okBg)}
+.fb.bad{border-color:var(--bad);background:var(--badBg)}
+.fb h3{margin:0 0 6px;font-size:18px}
+.fb p{margin:6px 0}
+.fb img{display:block;width:100%;border-radius:10px;margin-top:12px;border:1px solid var(--line)}
+.src{background:var(--bg);border-radius:10px;padding:12px 14px;margin-top:10px;border:1px solid var(--line)}
+.src small{display:block;color:var(--mute);font-size:13px}
+details summary{cursor:pointer;font-weight:600;margin-top:8px}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:10px;flex-wrap:wrap}
+.hint{font-size:13px;color:var(--mute)}
+/* results */
+.big{font-size:clamp(48px,10vw,76px);font-weight:800;line-height:1}
+.res h2{font-size:clamp(28px,5vw,40px);line-height:1.1;margin:8px 0 18px}
+.lb{display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px;margin:5px 0}
+.lb .t{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.lb .t i{display:block;height:100%;background:var(--ok)}
+.lb .t i.w{background:var(--bad)}
+.lb span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+h3.sec{margin:30px 0 10px;font-size:19px}
+.miss{border-top:1px solid var(--line);padding:12px 0}
+.miss p{margin:2px 0}
+.miss .a{color:var(--ok);font-weight:700}
+.miss .y{color:var(--bad)}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="top"><h1>CMSC 124 · LE2 reviewer</h1><div class="stat" id="stat">120 questions</div></div>
+ <div class="bar" id="bar"><i class="g" style="width:0"></i><i class="r" style="width:0"></i></div>
+</div></header>
+
+<main class="wrap">
+ <section id="start">
+  <div class="hero">
+   <h2>120 questions. Every choice reshuffled.</h2>
+   <p>All 85 questions from the PL report quiz (your prof's 50 come from here) plus 35 from the Evaluating Programming Languages slides. Miss one and you'll see the slide or the report's answer key.</p>
+   <div class="split"><div><b>85</b><span>PL report quiz · 17 languages</span></div><div><b>35</b><span>Lecture slides</span></div></div>
+  </div>
+  <div class="opts">
+   <label for="order">Question order</label>
+   <select id="order">
+    <option value="mix">Shuffled, all mixed</option>
+    <option value="rf">Reports first, then slides</option>
+    <option value="sf">Slides first, then reports</option>
+    <option value="seq">In order (by report, then slide)</option>
+   </select>
+  </div>
+  <div class="row">
+   <button class="btn" id="go">Start 120 questions</button>
+   <button class="btn alt hide" id="resume">Resume</button>
+  </div>
+  <div class="langs" id="langs"></div>
+ </section>
+
+ <section id="quiz" class="hide">
+  <div class="tag" id="tag"></div>
+  <p class="qn" id="qn"></p>
+  <pre class="code hide" id="code"></pre>
+  <div class="ch" id="ch"></div>
+  <div id="fb"></div>
+  <div class="nav">
+   <span class="hint">Keys: 1–4 to answer, Enter for next</span>
+   <div class="row"><button class="btn alt" id="quit">End now</button><button class="btn hide" id="next">Next</button></div>
+  </div>
+ </section>
+
+ <section id="res" class="res hide"></section>
+</main>
+
+<script src="data.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const KEY='cmsc124-le2-v1';
+
+// Build question bank
+const Q={};
+REPORTS.forEach((r,ri)=>r.qs.forEach((q,qi)=>{Q[`r${ri}-${qi}`]=Object.assign({},q,{kind:'r',lang:r.lang,by:r.by,num:qi+1})}));
+SLIDES.forEach((q,i)=>{Q[`s${i}`]=Object.assign({},q,{kind:'s'})});
+const RIDS=Object.keys(Q).filter(k=>k[0]=='r'), SIDS=Object.keys(Q).filter(k=>k[0]=='s');
+
+let st=null; // {ids, i, ans:{id:{p,ok}}, perm, label}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}};
+const H=window.claude&&window.claude.hot;
+if(H&&H.snapshot)H.snapshot(()=>st);
+
+$('langs').innerHTML=REPORTS.map(r=>`<span>${esc(r.lang)}</span>`).join('')+'<span>Evaluating PLs slides</span>';
+
+function order(kind){
+ if(kind=='rf')return [...shuffle(RIDS),...shuffle(SIDS)];
+ if(kind=='sf')return [...shuffle(SIDS),...shuffle(RIDS)];
+ if(kind=='seq')return [...RIDS,...SIDS];
+ return shuffle([...RIDS,...SIDS]);
+}
+function begin(ids,label){st={ids,i:0,ans:{},perm:null,label};show('quiz');render()}
+
+function show(v){for(const s of['start','quiz','res'])$(s).classList.toggle('hide',s!=v);window.scrollTo(0,0)}
+
+function progress(){
+ const n=st?st.ids.length:120, a=st?Object.values(st.ans):[], g=a.filter(x=>x.ok).length, w=a.length-g;
+ const [gi,ri]=$('bar').children; gi.style.width=g/n*100+'%'; ri.style.width=w/n*100+'%';
+ $('stat').innerHTML=st?`<b>${a.length}</b> / ${n} answered · <span style="color:var(--ok)">${g} right</span> · <span style="color:var(--bad)">${w} wrong</span>`:'120 questions';
+}
+
+function render(){
+ const id=st.ids[st.i], q=Q[id];
+ if(!st.perm||st.perm.id!==id)st.perm={id,p:shuffle(q.c.map((_,k)=>k))};
+ $('tag').innerHTML=`<em>${st.i+1} / ${st.ids.length}</em>`+(q.kind=='r'?`Report · ${esc(q.lang)}`:`Slides · Evaluating PLs`);
+ $('qn').textContent=q.q;
+ $('code').classList.toggle('hide',!q.code); $('code').textContent=q.code||'';
+ $('ch').innerHTML=st.perm.p.map((k,n)=>`<button data-k="${k}"><kbd>${n+1}</kbd><span>${esc(q.c[k])}</span></button>`).join('');
+ $('fb').innerHTML=''; $('next').classList.add('hide');
+ const done=st.ans[id]; if(done)reveal(done.p,false);
+ progress(); save();
+}
+
+function source(q){
+ if(q.kind=='s')return `<p>${esc(q.x)}</p><img src="figs/L5-${String(q.s).padStart(2,'0')}.jpg" alt="Evaluating Programming Languages, slide ${q.s}"><p class="hint">Evaluating Programming Languages · slide ${q.s} of 16</p>`;
+ return `<div class="src"><small>From the PL report quiz · ${esc(q.lang)} · reported by ${esc(q.by)} · Q${q.num}</small><p><b>Q:</b> ${esc(q.q)}</p><p><b>Answer key:</b> ${esc(q.a)}</p></div>`;
+}
+
+function reveal(pick,fresh){
+ const id=st.ids[st.i], q=Q[id], ok=pick===0;
+ if(fresh){st.ans[id]={p:pick,ok}}
+ for(const b of $('ch').children){const k=+b.dataset.k;b.disabled=true;
+  if(k===0)b.classList.add('ok');else if(k===pick)b.classList.add('bad');else b.classList.add('dim')}
+ $('fb').innerHTML=ok
+  ?`<div class="fb ok"><h3>Correct</h3><details><summary>${q.kind=='s'?'Show the slide':'Show the answer key'}</summary>${source(q)}</details></div>`
+  :`<div class="fb bad"><h3>Not quite. Answer: ${esc(q.c[0])}</h3>${source(q)}</div>`;
+ const nx=$('next'); nx.classList.remove('hide'); nx.textContent=st.i==st.ids.length-1?'See results':'Next';
+ if(fresh){progress();save();(ok?nx:$('fb')).scrollIntoView({block:'nearest',behavior:'smooth'});try{nx.focus({preventScroll:true})}catch(e){}}
+}
+
+function next(){ if(st.i<st.ids.length-1){st.i++;render();window.scrollTo(0,0)} else results() }
+
+function results(){
+ st.done=true; save(); progress();
+ const a=st.ids.filter(id=>st.ans[id]), g=a.filter(id=>st.ans[id].ok).length, miss=a.filter(id=>!st.ans[id].ok);
+ const grp=(ids)=>{const n=ids.filter(id=>st.ans[id]).length,c=ids.filter(id=>st.ans[id]&&st.ans[id].ok).length;return{n,c}};
+ const line=(name,ids)=>{const {n,c}=grp(ids);if(!n)return'';const p=c/n*100;return `<div class="lb"><span>${esc(name)}</span><div class="t"><i class="${p<60?'w':''}" style="width:${p}%"></i></div><span>${c}/${n}</span></div>`};
+ const langRows=REPORTS.map((r,ri)=>({name:r.lang,ids:st.ids.filter(id=>id.startsWith(`r${ri}-`))}))
+  .filter(x=>x.ids.some(id=>st.ans[id]))
+  .sort((x,y)=>grp(x.ids).c/grp(x.ids).n-grp(y.ids).c/grp(y.ids).n);
+ const pct=a.length?Math.round(g/a.length*100):0;
+ $('res').innerHTML=`<div class="big">${g} / ${a.length}</div>
+  <h2>${a.length<st.ids.length?`You answered ${a.length} of ${st.ids.length}. `:''}${pct}% correct${miss.length?`, ${miss.length} to review`:'. Clean sweep.'}</h2>
+  <div class="row">${miss.length?`<button class="btn" id="rmiss">Retry the ${miss.length} I missed</button>`:''}<button class="btn ${miss.length?'alt':''}" id="again">New run of 120</button></div>
+  <h3 class="sec">By source</h3>${line('PL reports',st.ids.filter(id=>id[0]=='r'))}${line('Slides',st.ids.filter(id=>id[0]=='s'))}
+  ${langRows.length?`<h3 class="sec">By language, weakest first</h3>${langRows.map(x=>line(x.name,x.ids)).join('')}`:''}
+  ${miss.length?`<h3 class="sec">What you missed</h3>${miss.map(id=>{const q=Q[id];return `<div class="miss"><p class="hint">${q.kind=='r'?`Report · ${esc(q.lang)}`:`Slide ${q.s}`}</p><p><b>${esc(q.q)}</b></p><p class="y">You picked: ${esc(q.c[st.ans[id].p])}</p><p class="a">Answer: ${esc(q.c[0])}</p></div>`}).join('')}`:''}`;
+ show('res');
+ if($('rmiss'))$('rmiss').addEventListener('click',()=>begin(shuffle(miss),'retry'));
+ $('again').addEventListener('click',()=>{st=null;save();progress();initStart();show('start')});
+}
+
+function initStart(){
+ const s=load(); $('resume').classList.toggle('hide',!(s&&!s.done&&Object.keys(s.ans).length));
+ if(s&&!s.done)$('resume').textContent=`Resume (${Object.keys(s.ans).length}/${s.ids.length} answered)`;
+}
+
+$('go').addEventListener('click',()=>begin(order($('order').value),'full'));
+$('resume').addEventListener('click',()=>{st=load();if(!st||!st.ids.every(id=>Q[id]))return;show('quiz');render()});
+$('ch').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;reveal(+b.dataset.k,true)});
+$('next').addEventListener('click',next);
+$('quit').addEventListener('click',results);
+document.addEventListener('keydown',e=>{
+ if($('quiz').classList.contains('hide')||e.metaKey||e.ctrlKey||e.altKey)return;
+ const answered=st&&st.ans[st.ids[st.i]];
+ if(!answered&&/^[1-4]$/.test(e.key)){const b=$('ch').children[+e.key-1];if(b){e.preventDefault();b.click()}}
+ else if(answered&&e.key=='Enter'&&!(document.activeElement&&document.activeElement.tagName==='SUMMARY')){e.preventDefault();next()}
+});
+
+const boot=d=>{ if(d&&d.ids&&d.ids.every(id=>Q[id])){st=d; if(st.done)results(); else {show('quiz');render()}} else initStart(); progress() };
+if(H&&H.ready)H.ready(boot);else boot(H&&H.data);
+}
+</script>
+</body>
+</html>
